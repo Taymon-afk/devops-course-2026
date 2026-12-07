@@ -558,3 +558,12 @@ Nginx принимает HTTPS-запросы на devops.local и переда�
 новую SSH-сессию. Затем доставить каталог app, создать .env с правами 600,
 настроить location /app/ в Nginx и запустить Compose. При восстановлении
 существующей базы нужны сохранённый том app_db_data и соответствующий пароль.
+
+
+## 10. Ansible
+
+Управляющий узел: WSL Ubuntu; управляемый: devops-vm Ubuntu 24.04. Проект: ansible/. Bootstrap: student, prod: devops по ключу ~/.ssh/devops_vm, порт 22. Роли base (Docker и зависимости), ssh (пользователь, ключ, sudo, UFW), nginx (reverse proxy), app (образ и health-check).
+
+Образ: ghcr.io/taymon-afk/devops-ci-app:79fbbac8d2beece6d515656ed6803ecb0f637144. Контейнер 5000 публикуется только на 127.0.0.1, снаружи доступен Nginx:80, endpoint /health.
+
+Первый запуск из ansible/: `ansible-playbook -i inventory/bootstrap.ini site.yml --ask-pass --ask-become-pass`. Повторный: `ansible-playbook site.yml`. Read-only аудит: `ansible-playbook verify.yml`.

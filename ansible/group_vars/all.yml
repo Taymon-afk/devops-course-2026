@@ -1,0 +1,6 @@
+---
+app_image: "ghcr.io/taymon-afk/devops-ci-app"
+app_tag: "79fbbac8d2beece6d515656ed6803ecb0f637144"
+app_container_name: "devops-ci-app"
+app_host_port: 5000
+app_internal_port: 5000
